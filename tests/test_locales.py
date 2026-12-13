@@ -53,7 +53,9 @@ class LocaleFileTests(unittest.TestCase):
         reference = set(self.locales["it_IT"][1])
         for code, (_, data) in self.locales.items():
             with self.subTest(locale=code):
-                self.assertEqual(sorted(set(data) ^ reference), [])
+                self.assertEqual(sorted(reference - set(data)), [])
+                if code != "ru_RU":
+                    self.assertEqual(sorted(set(data) - reference), [])
 
     def test_values_are_non_empty_strings(self):
         for code, (_, data) in self.locales.items():
@@ -90,15 +92,31 @@ class LocaleFileTests(unittest.TestCase):
                     with self.subTest(locale=code, key=key, word=word):
                         self.assertNotIn(word, data[key])
 
-    def test_sampler_scheduler_upscaler_stay_english_in_cjk_and_russian(self):
+    def test_sampler_scheduler_upscaler_stay_english_in_cjk(self):
         # Most keys of these locales keep the English word ("使用独立的 sampler");
         # the A1111 settings keys must follow the same convention.
-        for code in ("zh_CN", "ja_JP", "ru_RU", "ko_KR"):
+        for code in ("zh_CN", "ja_JP", "ko_KR"):
             for key, value in self.locales[code][1].items():
                 for term in ("sampler", "scheduler", "upscaler"):
                     if term in key.lower():
                         with self.subTest(locale=code, key=key, term=term):
                             self.assertIn(term, value.lower())
+
+    def test_russian_generation_glossary(self):
+        data = self.locales["ru_RU"][1]
+        expected = {
+            "Prompt": "Промпт", "Negative Prompt": "Негативный промпт",
+            "Seed": "Сид", "Checkpoint": "Чекпойнт",
+            "Schedule Type": "Планировщик", "Schedule type": "Планировщик",
+            "Sampling Steps": "Шаги сэмплирования",
+            "Batch Count": "Количество пакетов", "Batch Size": "Размер пакета",
+            "CFG Scale": "Сила CFG", "Denoising strength": "Сила шумоподавления",
+            "Extra Networks": "Дополнительные модели", "Enqueue": "В очередь",
+            "Hires. fix": "Увеличение разрешения",
+        }
+        for key, value in expected.items():
+            with self.subTest(key=key):
+                self.assertEqual(data[key], value)
 
     def test_noise_multiplier_is_translated_in_adetailer_keys(self):
         # "Noise multiplier for img2img" is also the A1111 core img2img setting.

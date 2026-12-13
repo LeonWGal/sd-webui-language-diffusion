@@ -161,12 +161,14 @@ entry in the Quicksettings list — see [Uninstall](#uninstall).
 | 한국어 | `localizations/ko_KR.json` | 🇰🇷 | full seed translation |
 | Polski | `localizations/pl_PL.json` | 🇵🇱 | full seed translation |
 
-Each non-English JSON is approximately 242–346 KB and contains every
+Each non-English JSON is approximately 242–360 KB and contains every
 English UI string that Forge's localization system can match against,
 mapped to its translation in that locale — the Forge Neo and
 AUTOMATIC1111 core UI (2134 keys), ADetailer Ultimate (478 keys) and
 Metadata Removal + Image Browser (150 keys); extension keys are used only
-if that extension is installed and are harmless otherwise. The core UI
+if that extension is installed and are harmless otherwise. The Russian
+dictionary also includes 78 labels for Lobe Theme Neo and Forge UI variants.
+The core UI
 keys cover both hosts end to end, Gradio's own texts and the built-in
 extensions included, down to the hover tooltips that the hosts draw inside
 larger HTML blocks (the Forge canvas toolbar, the buttons on Extra
@@ -459,8 +461,7 @@ extension stays English if Language Diffusion isn't installed.
 Stable Diffusion has a **shared international vocabulary** that the
 community uses in English across every language. Translating these
 terms creates friction with tutorials, model cards, civitai pages, and
-forum discussion. Language Diffusion keeps them in English in every
-locale:
+forum discussion. Most locales keep the following terms in English:
 
 > CFG · VAE · LoRA · LyCORIS · UNet · CLIP · SDXL · SD1 · SD2 ·
 > ControlNet · IP-Adapter · Hires · txt2img · img2img · inpaint ·
@@ -472,6 +473,11 @@ locale:
 > fp4mixed · fp8mixed · mxfp8 · nvfp4 · fp16 · bf16 · fp32 ·
 > ckpt · safetensors · ENSD · ONNX · Spandrel · COCO · TAESD ·
 > SageAttention · FlashAttention · xformers · Triton
+
+Russian localizes common UI controls, including Seed («Сид»), Sampler
+(«Сэмплер»), Scheduler («Планировщик»), and Hires. fix («Увеличение разрешения»).
+Model and algorithm names and abbreviations such as LoRA, VAE, and CFG keep
+their original spelling.
 
 *Emphasis* (translated in most locales), *Epsilon Scaling* (translated
 in every locale, around the word Epsilon) and *Steps* (translated in
@@ -640,7 +646,7 @@ sd-webui-language-diffusion/
     ├── zh_CN.json    ← Simplified Chinese        ~242 KB
     ├── ja_JP.json    ← 日本語                     ~283 KB
     ├── pt_BR.json    ← Português (Brasil)        ~267 KB
-    ├── ru_RU.json    ← Русский                   ~346 KB
+    ├── ru_RU.json    ← Русский                   ~360 KB
     ├── ko_KR.json    ← 한국어                     ~268 KB
     └── pl_PL.json    ← Polski                    ~262 KB
 ```

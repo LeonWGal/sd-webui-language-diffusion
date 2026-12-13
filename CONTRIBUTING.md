@@ -181,6 +181,10 @@ English even inside non-English values:
 **Rule of thumb:** if you'd say it in English on a Discord server
 or civitai comment, keep it in English here.
 
+In Russian, use «Сид», «Сэмплер», «Планировщик», and «Увеличение
+разрешения» for Seed, Sampler, Scheduler, and Hires. fix. Keep the
+original spelling of model and algorithm names and abbreviations.
+
 *Emphasis* (translated in most locales), *Epsilon Scaling* (translated
 in every locale, around the word Epsilon) and *Steps* (translated in
 Japanese and Chinese, partly in Korean, Polish and Russian) are not on

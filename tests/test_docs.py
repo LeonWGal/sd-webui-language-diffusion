@@ -53,7 +53,8 @@ class ReadmeFiguresTests(unittest.TestCase):
         cls.keys = set()
         for path in LOCALE_FILES:
             with open(path, encoding="utf-8") as f:
-                cls.keys |= set(json.load(f))
+                keys = set(json.load(f))
+                cls.keys = keys if not cls.keys else cls.keys & keys
 
     def test_locale_counts_match_the_locale_files(self):
         pattern = re.compile(
@@ -419,7 +420,8 @@ class ReadmeBehaviourTests(unittest.TestCase):
             zh = json.load(f)
         self.assertNotIn("Steps", zh["Steps"])
         self.assertNotIn("mphasis", zh["Emphasis"])
-        # A listed term that is itself a key must keep the term in every locale.
+        # Russian localizes these generation controls while other locales retain the terms.
+        russian_controls = {"seed", "sampler", "scheduler", "hires", "hires.fix"}
         locales = {}
         for path in LOCALE_FILES:
             with open(path, encoding="utf-8") as f:
@@ -427,6 +429,8 @@ class ReadmeBehaviourTests(unittest.TestCase):
         for name, listed in lists.items():
             for term in listed:
                 for locale, data in locales.items():
+                    if locale == "ru_RU.json" and term.lower() in russian_controls:
+                        continue
                     if term in data:
                         with self.subTest(file=name, term=term, locale=locale):
                             self.assertIn(term.lower(), data[term].lower())
